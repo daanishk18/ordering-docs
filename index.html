@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordering Process Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF2F7;
+    --surface: #FFFFFF;
+    --ink: #0D1B2A;
+    --ink-soft: #3D5068;
+    --ink-faint: #8A9BB0;
+    --accent: #1A3A6B;
+    --accent-light: #D6E4F7;
+    --accent-mid: #2C68C4;
+    --warn: #C0392B;
+    --warn-light: #FDECEA;
+    --gold: #1A6B8A;
+    --gold-light: #D6EEF7;
+    --border: #C8D8EC;
+    --shadow: 0 2px 16px rgba(13,27,42,0.10);
+    --shadow-lg: 0 8px 40px rgba(13,27,42,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* TOP NAV */
+  .topbar {
+    background: linear-gradient(90deg, #0D1B2A 0%, #1A3A6B 100%);
+    color: white;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #2C68C4;
+  }
+  .topbar-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+  .topbar-brand span { color: #6AAFF5; }
+  .topbar-nav { display: flex; gap: 4px; }
+  .topbar-nav button {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .topbar-nav button:hover { color: white; background: rgba(255,255,255,0.08); }
+  .topbar-nav button.active { color: white; background: var(--accent-mid); }
+
+  /* HERO */
+  .hero {
+    padding: 48px 40px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent-mid);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    line-height: 1.6;
+  }
+
+  /* SECTIONS */
+  .section { display: none; max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION TITLE */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+  }
+  .section-header .sub {
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  /* ORDER TYPE TABS */
+  .order-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .order-tab {
+    padding: 8px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--ink-soft);
+  }
+  .order-tab:hover { border-color: var(--accent-mid); color: var(--accent); }
+  .order-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* ORDER CONTENT PANELS */
+  .order-panel { display: none; }
+  .order-panel.active { display: block; animation: fadeUp 0.25s ease; }
+
+  /* FLOW CARD */
+  .flow-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .flow-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .flow-card .desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* STEP FLOW */
+  .steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+    flex: 1;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -12px;
+    top: 14px;
+    font-size: 18px;
+    color: var(--ink-faint);
+    z-index: 2;
+  }
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .step-icon.green { background: var(--accent-light); border-color: var(--accent-mid); }
+  .step-icon.warn { background: var(--warn-light); border-color: var(--warn); }
+  .step-icon.gold { background: var(--gold-light); border-color: var(--gold); }
+  .step-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* ISSUE BRANCH */
+  .issue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .issue-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    background: var(--bg);
+  }
+  .issue-card .issue-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .issue-card .issue-label .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--warn);
+  }
+  .issue-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .issue-card .resolution {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    border: 1px solid var(--accent-light);
+  }
+
+  /* ACCOUNTS GRID */
+  .accounts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .account-chip {
+    padding: 4px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* WAREHOUSE SECTION */
+  .wh-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media(max-width: 900px) { .wh-grid { grid-template-columns: 1fr; } }
+
+  .wh-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .wh-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .wh-card .wh-type {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+  .wh-card .step-list { list-style: none; }
+  .wh-card .step-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .wh-card .step-list li:last-child { border-bottom: none; }
+  .wh-card .step-list li .num {
+    min-width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+  }
+  .checklist h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .checklist .sub-desc { font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 4px;
+    padding-left: 4px;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-item label {
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .check-item.checked label { text-decoration: line-through; color: var(--ink-faint); }
+  .check-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: 12px; font-weight: 600; color: var(--accent); }
+
+  /* EXPORT FILE INFO */
+  .export-info {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .export-info .ei-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .export-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .export-field {
+    background: white;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* GLOSSARY */
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .gloss-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .gloss-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .gloss-term {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .gloss-abbr {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .gloss-def { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .ov-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ov-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .ov-card:hover::before { opacity: 1; }
+  .ov-icon { font-size: 28px; margin-bottom: 12px; }
+  .ov-title { font-family: 'DM Serif Display', serif; font-size: 18px; margin-bottom: 6px; }
+  .ov-count { font-size: 12px; color: var(--ink-faint); font-weight: 500; }
+  .ov-desc { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.4; }
+
+  /* NOTICE */
+  .notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--warn-light);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .notice .ni { font-size: 18px; }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge.green { background: var(--accent-light); color: var(--accent); }
+  .badge.orange { background: var(--warn-light); color: var(--warn); }
+  .badge.gold { background: var(--gold-light); color: var(--gold); }
+
+  @media(max-width: 860px) {
+    .bif-grid { grid-template-columns: 1fr !important; }
+    .channel-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Order<span>Ops</span> Docs</div>
+  <nav class="topbar-nav">
+    <button class="active" onclick="switchSection('overview')">Overview</button>
+    <button onclick="switchSection('ordering')">Ordering Process</button>
+    <button onclick="switchSection('warehouse')">Warehouse Dashboard</button>
+    <button onclick="switchSection('accounts')">Account Reference</button>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">📦 Internal Documentation</div>
+  <h1>Ordering &amp; <em>Operations</em><br>Process Guide</h1>
+  <p>A step-by-step reference for all ordering channels — Order Portal, Intouch, SAP Direct — and the Warehouse Dashboard update process for the DHL team.</p>
+</div>
+
+<!-- ===================== OVERVIEW ===================== -->
+<div class="section active" id="sec-overview">
+  <div class="section-header">
+    <h2>Overview</h2>
+    <span class="sub">Order type bifurcation &amp; channel breakdown</span>
+  </div>
+
+  <!-- ORDER TYPE BIFURCATION HEADER -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:32px;" class="bif-grid">
+
+    <!-- FREEBIE -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow);border-top:4px solid #8A9BB0;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:#EEF2F7;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;">🎁</div>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:18px;">Freebie Orders</div>
+          <div style="font-size:11px;color:var(--ink-faint);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;">Direct SAP Entry</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">Complimentary product orders entered directly on SAP. No order portal or Intouch involved.</p>
+      <div style="padding:10px 14px;background:#EEF2F7;border-radius:8px;font-size:12px;color:var(--ink-soft);">
+        <strong style="color:var(--ink);">Route:</strong> Freebie Order → SAP Direct → SO Generated
+      </div>
+    </div>
+
+    <!-- SELLABLE DEFAULT PLANT -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--accent-mid);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-light);border:1.5px solid var(--accent-mid);display:flex;align-items:center;justify-content:center;font-size:18px;">🏭</div>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:17px;">Sellable POs</div>
+          <div style="font-size:11px;color:var(--accent-mid);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;">Default Plant Configuration</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">Orders fulfilled from the standard/default plant. Two channels handle these — <strong>Intouch</strong> and the <strong>Order Portal</strong>.</p>
+      <div style="padding:10px 14px;background:var(--accent-light);border-radius:8px;font-size:12px;color:var(--accent);">
+        <strong>Channels:</strong> Intouch (MT Direct) &amp; Order Portal (EDI / GT / MT Indirect / Manual)
+      </div>
+    </div>
+
+    <!-- SELLABLE PLANT CHANGE -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--gold);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--gold-light);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;">🔄</div>
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:17px;">Sellable POs</div>
+          <div style="font-size:11px;color:var(--gold);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;">With Plant Change</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;">Orders that require fulfillment from a plant different from the configuration plant. Will be enabled on the Order Portal.</p>
+      <div style="padding:10px 14px;background:var(--gold-light);border-radius:8px;font-size:12px;color:var(--gold);">
+        <strong style="color:var(--ink);">Route:</strong> Order Portal (plant override) → SAP → SO Generated
+      </div>
+      <div style="margin-top:10px;padding:8px 12px;background:var(--warn-light);border-radius:8px;border:1px solid var(--warn);font-size:11px;color:var(--warn);font-weight:600;">⏳ Feature enabling on Order Portal by 10th April</div>
+    </div>
+  </div>
+
+  <!-- SELLABLE DEFAULT PLANT DEEP DIVE -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 32px;box-shadow:var(--shadow);margin-bottom:20px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--accent-mid);"></div>
+      <span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent-mid);">Sellable POs — Default Plant Configuration</span>
+    </div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px;">Channel Breakdown</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:24px;">These orders are handled through two separate channels, each with distinct sub-types.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="channel-grid">
+
+      <!-- INTOUCH CHANNEL -->
+      <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div style="background:var(--accent);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">📲</span>
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-size:17px;color:white;">Intouch</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:500;">MT Direct Accounts</div>
+          </div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="margin-bottom:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;">Accounts</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="account-chip">Reliance</span><span class="account-chip">Walmart</span><span class="account-chip">DMart</span><span class="account-chip">Metro</span>
+            </div>
+          </div>
+          <div style="padding:12px 14px;background:var(--accent-light);border-radius:8px;font-size:13px;color:var(--accent);line-height:1.5;">
+            <strong>Method:</strong> Automated PDF / Excel reading → auto punching on SAP
+          </div>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--accent-mid);"></div>
+            Orders auto-flow to SAP without manual upload
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER PORTAL CHANNEL -->
+      <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
+        <div style="background:var(--accent);padding:14px 20px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">🖥️</span>
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-size:17px;color:white;">Order Portal</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:500;">Multiple sub-types → SAP in 1 hour</div>
+          </div>
+        </div>
+        <div style="padding:18px 20px;">
+
+          <!-- EDI Integrations -->
+          <div style="margin-bottom:14px;padding:12px 14px;background:#EEF2F7;border-radius:8px;border-left:3px solid var(--accent-mid);">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent-mid);margin-bottom:6px;">EDI Integrations</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+              <span class="account-chip">Nykaa</span><span class="account-chip">Purplle</span><span class="account-chip">Blinkit</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);">Orders auto-punched from portal → SAP</div>
+          </div>
+
+          <!-- GT / MT Indirect -->
+          <div style="margin-bottom:14px;padding:12px 14px;background:#EEF2F7;border-radius:8px;border-left:3px solid var(--gold);">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">GT &amp; MT Indirect</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+              <span class="account-chip">GT</span><span class="account-chip">MT Indirect</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);">Distributor-led ordering via portal</div>
+          </div>
+
+          <!-- Manual Ordering -->
+          <div style="padding:12px 14px;background:#EEF2F7;border-radius:8px;border-left:3px solid #8A9BB0;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;">Manual Ordering</div>
+            <ul style="list-style:none;font-size:12px;color:var(--ink-soft);display:flex;flex-direction:column;gap:7px;">
+              <li style="display:flex;gap:7px;align-items:flex-start;">
+                <span style="color:var(--accent-mid);font-weight:700;margin-top:1px;">→</span>
+                <span>EDI &amp; Intouch dropped orders <span style="background:var(--accent-light);color:var(--accent);font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:2px;">Same plant config</span></span>
+              </li>
+              <li style="display:flex;gap:7px;align-items:flex-start;">
+                <span style="color:var(--accent-mid);font-weight:700;margin-top:1px;">→</span>
+                <span>All other accounts with manual ordering where PO number &amp; MRP exists <span style="background:var(--accent-light);color:var(--accent);font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:2px;">Same plant config</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <div style="margin-top:12px;padding:8px 12px;background:var(--accent-light);border-radius:8px;font-size:12px;color:var(--accent);font-weight:600;text-align:center;">
+            ✅ All orders punched on SAP within 1 hour
+          </div>
+
+          <a href="https://docs.google.com/spreadsheets/d/1xQKMQfAeNEyOyljB73YlfpjyNdGKKDyFUR9J2peUgCM/edit?usp=sharing" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;background:#EEF2F7;border:1.5px solid var(--accent-mid);border-radius:8px;" onmouseover="this.style.background='var(--accent-light)'" onmouseout="this.style.background='#EEF2F7'">
+            <span style="font-size:16px;">📊</span>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);">SAP Codes &amp; Plant Mappings</div>
+              <div style="font-size:11px;color:var(--ink-soft);">View full list on Google Sheets ↗</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECT SAP SECTION -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 32px;box-shadow:var(--shadow);margin-bottom:20px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:#8A9BB0;"></div>
+      <span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);">Direct SAP Entry</span>
+    </div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px;">What Goes Directly on SAP?</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:24px;">Three categories of orders bypass the Order Portal and are punched directly on SAP.</p>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- Freebie -->
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--border);">
+        <div style="min-width:40px;height:40px;border-radius:10px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;">🎁</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">Freebie Orders — All Channels</div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">Complimentary product orders from all channels (Intouch, EDI, manual) are entered directly on SAP without going through any portal.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;white-space:nowrap;font-size:11px;font-weight:600;color:var(--ink-soft);">⚡ SAP Direct</div>
+      </div>
+
+      <!-- GT & MT Indirect — Same & Different Plant -->
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--gold);border-left:4px solid var(--gold);">
+        <div style="min-width:40px;height:40px;border-radius:10px;background:var(--gold-light);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;">🏪</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">GT &amp; MT Indirect Orders — Same &amp; Different Plant Config</div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px;">All distributor-led orders from GT and MT Indirect channels — regardless of plant configuration — are punched directly on SAP.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <span class="account-chip">GT</span><span class="account-chip">MT Indirect</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+          <div style="background:var(--accent-light);border:1px solid var(--accent-mid);border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--accent);">Same Plant</div>
+          <div style="background:var(--gold-light);border:1px solid var(--gold);border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--gold);">Different Plant</div>
+        </div>
+      </div>
+
+      <!-- Accounts where MRP does not exist -->
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--warn);border-left:4px solid var(--warn);">
+        <div style="min-width:40px;height:40px;border-radius:10px;background:var(--warn-light);border:1.5px solid var(--warn);display:flex;align-items:center;justify-content:center;font-size:20px;">⚠️</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">Accounts Where MRP Does Not Exist on POs</div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">Orders from accounts where the Purchase Order does not carry MRP information cannot be processed via the Order Portal. These are punched directly on SAP to bypass the MRP validation check.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--warn-light);border:1px solid var(--warn);border-radius:8px;padding:6px 12px;white-space:nowrap;font-size:11px;font-weight:600;color:var(--warn);">⚡ SAP Direct</div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:16px;padding:10px 16px;background:var(--warn-light);border:1px solid var(--warn);border-radius:8px;font-size:12px;color:var(--warn);display:flex;gap:8px;align-items:center;">
+      <span>⏳</span>
+      <span><strong>Note:</strong> Once the plant change feature is enabled on the Order Portal by <strong>10th April</strong>, plant-change orders for EDI &amp; Intouch dropped orders will move from SAP Direct to the Order Portal.</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    <span class="ni">📌</span>
+    <div><strong>Upcoming Change:</strong> Sellable Orders with plant change will be enabled on the <strong>Order Portal by 10th April</strong>. Until then, all plant-change orders are handled via direct SAP entry.</div>
+  </div>
+</div>
+
+<!-- ===================== ORDERING ===================== -->
+<div class="section" id="sec-ordering">
+  <div class="section-header">
+    <h2>Ordering Process</h2>
+    <span class="sub">Select an ordering channel below</span>
+  </div>
+
+  <div class="order-tabs">
+    <button class="order-tab active" id="tab-portal" onclick="switchTab('tab-portal')">🖥️ Order Portal</button>
+    <button class="order-tab" id="tab-direct" onclick="switchTab('tab-direct')">⚡ SAP Direct</button>
+    <button class="order-tab" id="tab-edi" onclick="switchTab('tab-edi')">🔗 EDI Auto</button>
+  </div>
+
+  <!-- ORDER PORTAL -->
+  <div class="order-panel active" id="panel-tab-portal">
+    <div class="flow-card">
+      <h3>Order Portal — Sellable Orders (Configuration Plant)</h3>
+      <p class="desc">Used for dropped orders from Intouch &amp; EDI accounts and all manual orders from remaining accounts. Orders are uploaded via the order portal and then processed to SAP.</p>
+
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-faint);margin-bottom:16px;">Source Accounts</p>
+      <div style="display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap;">
+        <div>
+          <p style="font-size:11px;color:var(--ink-faint);margin-bottom:6px;">Intouch &amp; EDI Dropped Orders</p>
+          <div class="accounts-grid">
+            <span class="account-chip">Reliance</span><span class="account-chip">Walmart</span><span class="account-chip">DMart</span><span class="account-chip">Metro</span><span class="account-chip">Purplle</span><span class="account-chip">Nykaa</span><span class="account-chip">Blinkit</span><span class="account-chip">GT</span><span class="account-chip">MT Indirect</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:11px;color:var(--ink-faint);margin-bottom:6px;">Manual Orders</p>
+          <div class="accounts-grid"><span class="account-chip">All remaining accounts</span></div>
+        </div>
+      </div>
+
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-faint);margin-bottom:16px;">Process Steps</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">📥</div>
+          <div class="step-label">Receive Order<br><span style="color:var(--ink-faint);font-size:10px">from account</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon">📤</div>
+          <div class="step-label">Upload Order Sheet<br><span style="color:var(--ink-faint);font-size:10px">on Order Portal</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon gold">🔍</div>
+          <div class="step-label">Issues Found?<br><span style="color:var(--ink-faint);font-size:10px">System checks</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon warn">📨</div>
+          <div class="step-label">Sent to O2D<br><span style="color:var(--ink-faint);font-size:10px">for call on issues</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">🏭</div>
+          <div class="step-label">Punched on SAP<br><span style="color:var(--ink-faint);font-size:10px">once O2D approves</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">✅</div>
+          <div class="step-label">SO Generated<br><span style="color:var(--ink-faint);font-size:10px">within 1 hr</span></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:10px 14px;background:var(--accent-light);border-radius:8px;font-size:12px;color:var(--accent);line-height:1.5;">
+        <strong>Note:</strong> If no issues are found, the order skips the O2D step and is punched directly on SAP within 1 hour.
+      </div>
+
+      <!-- Google Sheet Reference -->
+      <a href="https://docs.google.com/spreadsheets/d/1xQKMQfAeNEyOyljB73YlfpjyNdGKKDyFUR9J2peUgCM/edit?usp=sharing" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;background:#EEF2F7;border:1.5px solid var(--accent-mid);border-radius:10px;transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 16px rgba(44,104,196,0.15)'" onmouseout="this.style.boxShadow='none'">
+        <div style="min-width:36px;height:36px;border-radius:8px;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;">📊</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px;">SAP Codes &amp; Plant Mappings — Order Portal</div>
+          <div style="font-size:11px;color:var(--ink-soft);">List of all SAP codes on the Order Portal along with their plant configuration mappings. Open in Google Sheets.</div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--accent-mid);white-space:nowrap;display:flex;align-items:center;gap:4px;">Open ↗</div>
+      </a>
+    </div>
+
+    <div class="flow-card">
+      <h3>⚠️ Issue Resolution — What happens when issues are found?</h3>
+      <p class="desc">When uploading to the order portal, three types of issues may be flagged. Each has a specific resolution path.</p>
+      <div class="issue-grid">
+        <div class="issue-card">
+          <div class="issue-label"><span class="dot"></span> MRP Mismatch</div>
+          <p>Some orders have a mismatch in MRP values between the order and the system.</p>
+          <div class="resolution">→ Order sent to O2D for action → O2D moves order forward to be punched on SAP</div>
+        </div>
+        <div class="issue-card">
+          <div class="issue-label"><span class="dot"></span> Vendor Code Not Found</div>
+          <p>The vendor code linked to the order is missing from the system.</p>
+          <div class="resolution">→ Punch order directly on SAP → Mention on the group → Daanish adds Vendor Code manually</div>
+        </div>
+        <div class="issue-card">
+          <div class="issue-label"><span class="dot" style="background:var(--gold)"></span> EAN Not Found</div>
+          <p>The EAN barcode for a product in the order is not found in the system.</p>
+          <div class="resolution">→ Punch order directly on SAP → Mention on the group</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAP DIRECT -->
+  <div class="order-panel" id="panel-tab-direct">
+    <div class="flow-card">
+      <h3>SAP Direct Entry</h3>
+      <p class="desc">All of the following order types bypass the Order Portal entirely and are punched directly on SAP. Each has a specific trigger condition.</p>
+
+      <!-- Shared process steps -->
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-faint);margin-bottom:14px;">Common Process Flow</p>
+      <div class="steps" style="margin-bottom:28px;">
+        <div class="step">
+          <div class="step-icon">📋</div>
+          <div class="step-label">Order Received<br><span style="color:var(--ink-faint);font-size:10px">any channel</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon warn">🔍</div>
+          <div class="step-label">Identify Case<br><span style="color:var(--ink-faint);font-size:10px">see cases below</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">🏭</div>
+          <div class="step-label">Punch on SAP<br><span style="color:var(--ink-faint);font-size:10px">directly</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">✅</div>
+          <div class="step-label">SO Generated<br><span style="color:var(--ink-faint);font-size:10px">within 1 hr</span></div>
+        </div>
+      </div>
+
+      <!-- Cases -->
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-faint);margin-bottom:14px;">Cases That Go Directly on SAP</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <!-- Case 1: Freebie -->
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--border);">
+          <div style="min-width:36px;height:36px;border-radius:10px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🎁</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:10px;font-weight:700;color:var(--ink-faint);background:var(--border);padding:2px 7px;border-radius:4px;letter-spacing:0.5px;">CASE 1</span>
+              <span style="font-size:13px;font-weight:700;color:var(--ink);">Freebie Orders — All Channels</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">Complimentary product orders from all channels — Intouch, EDI, and manual accounts — are always punched directly on SAP regardless of plant configuration.</div>
+          </div>
+        </div>
+
+        <!-- Case 2: GT & MT Indirect -->
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--gold);border-left:4px solid var(--gold);">
+          <div style="min-width:36px;height:36px;border-radius:10px;background:var(--gold-light);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏪</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span style="font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-light);padding:2px 7px;border-radius:4px;letter-spacing:0.5px;">CASE 2</span>
+              <span style="font-size:13px;font-weight:700;color:var(--ink);">GT &amp; MT Indirect — Same &amp; Different Plant Config</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px;">All distributor-led orders from GT and MT Indirect channels are punched directly on SAP — both same-plant and different-plant orders.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <span class="account-chip">GT</span><span class="account-chip">MT Indirect</span>
+              <span style="background:var(--accent-light);color:var(--accent);font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;">Same Plant</span>
+              <span style="background:var(--gold-light);color:var(--gold);font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;">Different Plant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3: EDI & Intouch dropped - different plant -->
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--gold);border-left:4px solid var(--gold);">
+          <div style="min-width:36px;height:36px;border-radius:10px;background:var(--gold-light);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🔄</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span style="font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-light);padding:2px 7px;border-radius:4px;letter-spacing:0.5px;">CASE 3</span>
+              <span style="font-size:13px;font-weight:700;color:var(--ink);">EDI &amp; Intouch Dropped Orders — Different Plant Config</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px;">When dropped orders from EDI or Intouch accounts require fulfillment from a plant different from the default configuration, they are punched directly on SAP. Once the 10th April feature is live, these will move to the Order Portal.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <span class="account-chip">Nykaa</span><span class="account-chip">Blinkit</span><span class="account-chip">Purplle</span><span class="account-chip">Reliance</span><span class="account-chip">Walmart</span><span class="account-chip">DMart</span><span class="account-chip">Metro</span>
+            </div>
+            <div style="margin-top:8px;padding:6px 10px;background:var(--warn-light);border-radius:6px;border:1px solid var(--warn);font-size:11px;color:var(--warn);font-weight:600;">⏳ Moving to Order Portal after 10th April</div>
+          </div>
+        </div>
+
+        <!-- Case 4: MRP does not exist -->
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#EEF2F7;border-radius:12px;border:1.5px solid var(--warn);border-left:4px solid var(--warn);">
+          <div style="min-width:36px;height:36px;border-radius:10px;background:var(--warn-light);border:1.5px solid var(--warn);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">⚠️</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span style="font-size:10px;font-weight:700;color:var(--warn);background:var(--warn-light);padding:2px 7px;border-radius:4px;letter-spacing:0.5px;">CASE 4</span>
+              <span style="font-size:13px;font-weight:700;color:var(--ink);">Accounts Where MRP Does Not Exist on POs</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">Orders from accounts where the Purchase Order does not carry MRP information cannot pass the Order Portal's MRP validation check. These are punched directly on SAP to bypass the validation entirely.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EDI AUTO -->
+  <div class="order-panel" id="panel-tab-edi">
+    <div class="flow-card">
+      <h3>EDI Integration — Fully Automated</h3>
+      <p class="desc">Orders from EDI-integrated accounts are automatically punched on SAP without any manual upload. An email notification is triggered once the SO number is generated.</p>
+
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--ink-faint);margin-bottom:10px;">EDI Integrated Accounts</p>
+      <div class="accounts-grid" style="margin-bottom:24px;">
+        <span class="account-chip">🛍️ Nykaa</span>
+        <span class="account-chip">⚡ Blinkit</span>
+        <span class="account-chip">🏪 GT</span>
+        <span class="account-chip">🏬 MT Indirect</span>
+        <span class="account-chip">💜 Purplle</span>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">🔗</div>
+          <div class="step-label">EDI Order<br><span style="color:var(--ink-faint);font-size:10px">from account</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">🤖</div>
+          <div class="step-label">Auto-punched<br><span style="color:var(--ink-faint);font-size:10px">on SAP</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon green">✅</div>
+          <div class="step-label">SO Generated<br><span style="color:var(--ink-faint);font-size:10px">within 1 hr</span></div>
+        </div>
+        <div class="step">
+          <div class="step-icon gold">📧</div>
+          <div class="step-label">Email Triggered<br><span style="color:var(--ink-faint);font-size:10px">to account</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--accent-mid);font-size:13px;color:var(--accent);">
+        ✅ <strong>No manual action needed.</strong> The system automatically handles order punching and email notifications for all EDI-integrated accounts.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WAREHOUSE ===================== -->
+<div class="section" id="sec-warehouse">
+  <div class="section-header">
+    <h2>Warehouse Dashboard Updation</h2>
+    <span class="sub">DHL Team — Post-order update process</span>
+  </div>
+
+  <div class="wh-grid">
+    <div class="wh-card">
+      <div class="wh-type">Manual Ordering Accounts</div>
+      <h4>Export Purchase Orders</h4>
+      <ul class="step-list">
+        <li><span class="num">1</span>Export POs every <strong>2 hours</strong></li>
+        <li><span class="num">2</span>Filter by Date &amp; Time</li>
+        <li><span class="num">3</span>Click Export</li>
+        <li><span class="num">4</span>Pick orders with status <strong>Success / Partial</strong></li>
+        <li><span class="num">5</span>Create Pivot Table</li>
+        <li><span class="num">6</span>Update on Warehouse Google Sheet</li>
+      </ul>
+      <div class="export-info">
+        <div class="ei-title">📁 Export File Contains</div>
+        <div class="export-fields">
+          <span class="export-field">PO Number</span>
+          <span class="export-field">SO Number</span>
+          <span class="export-field">Plant</span>
+          <span class="export-field">SKU List</span>
+          <span class="export-field">EAN's with error</span>
+          <span class="export-field">Order Status</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wh-card">
+      <div class="wh-type">EDI Accounts</div>
+      <h4>Email-Based Update</h4>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">For EDI accounts, the warehouse dashboard is updated using emails — no manual export needed.</p>
+      <div class="accounts-grid" style="margin-bottom:14px;">
+        <span class="account-chip">Nykaa</span><span class="account-chip">Blinkit</span><span class="account-chip">GT</span><span class="account-chip">MT Indirect</span><span class="account-chip">Purplle</span>
+      </div>
+      <ul class="step-list">
+        <li><span class="num">1</span>Receive SO generation email</li>
+        <li><span class="num">2</span>Use email data to update warehouse dashboard</li>
+      </ul>
+    </div>
+
+    <div class="wh-card">
+      <div class="wh-type">Intouch Accounts</div>
+      <h4>Email-Based Update</h4>
+      <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">Similar to EDI accounts, Intouch account updates are driven by email confirmations.</p>
+      <div class="accounts-grid" style="margin-bottom:14px;">
+        <span class="account-chip">Reliance</span><span class="account-chip">DMart</span><span class="account-chip">Walmart</span><span class="account-chip">Metro</span>
+      </div>
+      <ul class="step-list">
+        <li><span class="num">1</span>Receive SO generation email</li>
+        <li><span class="num">2</span>Use email data to update warehouse dashboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="checklist">
+    <h3>✅ DHL Team Checklist — Warehouse Dashboard Update</h3>
+    <p class="sub-desc">Use this checklist each time you update the warehouse dashboard. Check off items as you complete them.</p>
+    <div class="check-progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 7 done</div>
+    </div>
+
+    <div id="checklist-items">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Export Purchase Orders from the system (every 2 hours for manual accounts)</label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Apply Date &amp; Time filter on the export screen</label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Click Export and download the file</label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Verify export file contains: PO number, SO number, Plant, SKU list, EANs with error, Order status</label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Filter orders with Order Status = <strong>Success</strong> or <strong>Partial</strong></label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Create Pivot Table from the filtered data</label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>Update the Warehouse Google Sheet with the pivot data</label>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button onclick="resetChecklist()" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:1px solid var(--border);background:transparent;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--ink-soft);">↺ Reset Checklist</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ACCOUNT REFERENCE ===================== -->
+<div class="section" id="sec-accounts">
+  <div class="section-header">
+    <h2>Account Reference</h2>
+    <span class="sub">Ordering method by account — Mainstream, Default Plant &amp; Plant Change</span>
+  </div>
+
+  <!-- Search & Filter -->
+  <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
+    <input id="acct-search" type="text" placeholder="🔍  Search account or LOB..." oninput="filterTable()" style="flex:1;min-width:200px;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:var(--surface);outline:none;" onfocus="this.style.borderColor='var(--accent-mid)'" onblur="this.style.borderColor='var(--border)'">
+    <select id="acct-filter" onchange="filterTable()" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:var(--surface);outline:none;cursor:pointer;">
+      <option value="">All Categories</option>
+      <option value="Sellable">Sellable POs</option>
+      <option value="Freebie">Freebie POs</option>
+      <option value="STO">STOs</option>
+    </select>
+    <select id="lob-filter" onchange="filterTable()" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:var(--surface);outline:none;cursor:pointer;">
+      <option value="">All LOBs</option>
+      <option value="Shop in Shop">Shop in Shop</option>
+      <option value="Online Sales (B2B)">Online Sales (B2B)</option>
+      <option value="Offline Sales GT/MT">Offline Sales GT/MT</option>
+      <option value="Online Sales (D2C)">Online Sales (D2C)</option>
+      <option value="Online Sales (B2C)">Online Sales (B2C)</option>
+      <option value="Internal transfers">Internal Transfers</option>
+      <option value="All LOB">All LOBs</option>
+    </select>
+    <span id="acct-count" style="font-size:12px;color:var(--ink-faint);white-space:nowrap;"></span>
+  </div>
+
+  <!-- Table -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;">
+    <table id="acct-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="background:var(--accent);color:white;">
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;white-space:nowrap;">Category</th>
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;">LOB</th>
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;">Account</th>
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;">Mainstream Ordering</th>
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;">Manual Order from O2D<br><span style="font-weight:400;opacity:0.8;">(Default Plant)</span></th>
+          <th style="padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;">Manual Order from O2D<br><span style="font-weight:400;opacity:0.8;">(Plant Change)</span></th>
+        </tr>
+      </thead>
+      <tbody id="acct-tbody">
+      </tbody>
+    </table>
+    <div id="acct-empty" style="display:none;padding:40px;text-align:center;color:var(--ink-faint);font-size:14px;">No accounts match your search.</div>
+  </div>
+
+  <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E8F4FD;border:1px solid #90CAF9;"></span> Manual Ordering (Order Portal)</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E8F5E9;border:1px solid #A5D6A7;"></span> SAP Direct</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FFF8E1;border:1px solid #FFD54F;"></span> EDI (Order Portal)</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#F3E5F5;border:1px solid #CE93D8;"></span> Intouch</div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FBE9E7;border:1px solid #FFAB91;"></span> Distributor Led</div>
+  </div>
+</div>
+
+<script id="acct-data-script">
+const ACCOUNTS = [
+  // Sellable POs — Shop in Shop
+  { cat:'Sellable', lob:'Shop in Shop', account:'Azorte',                mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Shop in Shop', account:'Shoppers Stop',          mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Shop in Shop', account:'Lifestyle',              mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Shop in Shop', account:'Think Retail',           mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  // Sellable POs — Online Sales B2B
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Big Basket',       mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Zepto (Kiranakart)',mainstream:'Manual Ordering (Order Portal)',default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Swiggy',           mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Blinkit',          mainstream:'EDI (Order Portal)',             default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'RK World',         mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Purplle',          mainstream:'EDI (Order Portal)',             default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Nykaa',            mainstream:'EDI (Order Portal)',             default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'City Mall',        mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'First Cry',        mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Myntra B2B',       mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Reliance Tira',    mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Tata 1MG',         mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Flipkart India',   mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Flipkart Grocery', mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Online Sales (B2B)', account:'Nykaa FSN',        mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  // Sellable POs — Offline Sales GT/MT
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'GT',                         mainstream:'Distributor led ordering',       default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'MT (Indirect accounts)',      mainstream:'Distributor led ordering',       default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Guardian Healthcare',         mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Wellness',                    mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Vmart',                       mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Travel',                      mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Trent',                       mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Metro',                       mainstream:'Intouch',                        default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Apollo',                      mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Walmart',                     mainstream:'Intouch',                        default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'DMart',                       mainstream:'Intouch',                        default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Reliance',                    mainstream:'Intouch',                        default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'CP Wholesale',                mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'More Retail',                 mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Medcords',                    mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Me N Moms',                   mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Health & Glow',               mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Future Lifestyle',             mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Choisu Retail',               mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'CAPITAL RETAIL PVT LTD',      mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Besure Sainik Canteen',        mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Amartex',                     mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Accelerate Productx',         mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'H&B Stores',                  mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Eremedium',                   mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Ascent Wellness',             mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Octopolis Technologies',      mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  { cat:'Sellable', lob:'Offline Sales GT/MT', account:'Hyper Grocers',               mainstream:'Manual Ordering (Order Portal)', default_plant:'Manual Ordering (Order Portal)', plant_change:'SAP' },
+  // Freebie POs
+  { cat:'Freebie',  lob:'All LOBs',            account:'All Accounts',               mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  // STOs
+  { cat:'STO',      lob:'Online Sales (D2C)',   account:'D2C',                        mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'STO',      lob:'Online Sales (B2C)',   account:'Meesho',                     mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'STO',      lob:'Online Sales (B2C)',   account:'Myntra',                     mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'STO',      lob:'Online Sales (B2C)',   account:'Flipkart',                   mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'STO',      lob:'Online Sales (B2C)',   account:'Amazon',                     mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+  { cat:'STO',      lob:'Internal transfers',   account:'Internal transfers',          mainstream:'SAP',                           default_plant:'SAP',                           plant_change:'SAP' },
+];
+
+function methodStyle(val) {
+  if (!val) return '';
+  const v = val.toLowerCase();
+  if (v.includes('manual ordering') || v.includes('order portal') && !v.includes('edi')) return 'background:#E8F4FD;color:#1565C0;';
+  if (v === 'sap') return 'background:#E8F5E9;color:#2E7D32;';
+  if (v.includes('edi')) return 'background:#FFF8E1;color:#F57F17;';
+  if (v.includes('intouch')) return 'background:#F3E5F5;color:#6A1B9A;';
+  if (v.includes('distributor')) return 'background:#FBE9E7;color:#BF360C;';
+  return '';
+}
+
+function catBadge(cat) {
+  if (cat === 'Sellable') return '<span style="background:var(--accent-light);color:var(--accent);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">Sellable</span>';
+  if (cat === 'Freebie')  return '<span style="background:#E8F5E9;color:#2E7D32;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">Freebie</span>';
+  if (cat === 'STO')      return '<span style="background:#FFF8E1;color:#F57F17;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">STO</span>';
+  return cat;
+}
+
+function pill(val) {
+  return `<span style="display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:500;${methodStyle(val)}">${val}</span>`;
+}
+
+function filterTable() {
+  const search = document.getElementById('acct-search').value.toLowerCase();
+  const catF   = document.getElementById('acct-filter').value;
+  const lobF   = document.getElementById('lob-filter').value;
+  const tbody  = document.getElementById('acct-tbody');
+  let rows = '';
+  let count = 0;
+  let lastCat = '';
+
+  ACCOUNTS.forEach((r, i) => {
+    const matchSearch = !search || r.account.toLowerCase().includes(search) || r.lob.toLowerCase().includes(search);
+    const matchCat    = !catF || r.cat === catF;
+    const matchLob    = !lobF || r.lob.toLowerCase().includes(lobF.toLowerCase()) || r.lob === 'All LOBs';
+    if (!matchSearch || !matchCat || !matchLob) return;
+    count++;
+    // Category separator row
+    if (r.cat !== lastCat) {
+      lastCat = r.cat;
+      const catColors = { Sellable: 'background:#f0f4ff;', Freebie: 'background:#f0fff4;', STO: 'background:#fffbf0;' };
+      rows += `<tr style="${catColors[r.cat]||''}"><td colspan="6" style="padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);border-bottom:1px solid var(--border);">${r.cat === 'STO' ? "STO's" : r.cat + " PO's"}</td></tr>`;
+    }
+    const bg = i % 2 === 0 ? '' : 'background:#FAFBFD;';
+    rows += `<tr style="${bg}border-bottom:1px solid var(--border);">
+      <td style="padding:10px 16px;">${catBadge(r.cat)}</td>
+      <td style="padding:10px 16px;color:var(--ink-soft);font-size:12px;">${r.lob}</td>
+      <td style="padding:10px 16px;font-weight:600;color:var(--ink);">${r.account}</td>
+      <td style="padding:10px 16px;">${pill(r.mainstream)}</td>
+      <td style="padding:10px 16px;">${pill(r.default_plant)}</td>
+      <td style="padding:10px 16px;">${pill(r.plant_change)}</td>
+    </tr>`;
+  });
+
+  tbody.innerHTML = rows;
+  document.getElementById('acct-empty').style.display = count === 0 ? 'block' : 'none';
+  document.getElementById('acct-count').textContent = count + ' account' + (count !== 1 ? 's' : '');
+}
+
+// Init on load
+document.addEventListener('DOMContentLoaded', filterTable);
+</script>
+
+<script>
+  function switchSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    document.querySelectorAll('.topbar-nav button').forEach((b, i) => {
+      b.classList.remove('active');
+    });
+    const btnMap = { overview: 0, ordering: 1, warehouse: 2, accounts: 3 };
+    document.querySelectorAll('.topbar-nav button')[btnMap[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goTo(section, tab) {
+    switchSection(section);
+    setTimeout(() => switchTab(tab), 100);
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.order-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.getElementById('panel-' + tabId).classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    item.classList.toggle('checked', cb.checked);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('#checklist-items .check-item');
+    const done = document.querySelectorAll('#checklist-items .check-item.checked').length;
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = done + ' / ' + items.length + ' done';
+  }
+
+  function resetChecklist() {
+    document.querySelectorAll('#checklist-items .check-item').forEach(item => {
+      item.classList.remove('checked');
+      item.querySelector('input').checked = false;
+    });
+    updateProgress();
+  }
+
+  // Responsive direct-grid fix
+  function fixGrid() {
+    const dg = document.querySelector('.direct-grid');
+    if (dg) dg.style.gridTemplateColumns = window.innerWidth < 700 ? '1fr' : '1fr 1fr';
+  }
+  window.addEventListener('resize', fixGrid);
+  fixGrid();
+</script>
+
+</body>
+</html>
